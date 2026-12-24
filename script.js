@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease landing page — interactions
+// MedEase landing page — interactions
 // =============================================================
 
 // Footer year

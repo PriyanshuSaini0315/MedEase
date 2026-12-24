@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — Token Queue (counter queue: waiting -> serving -> done)
+// MedEase — Token Queue (counter queue: waiting -> serving -> done)
 // =============================================================
 let tokens = MF.load("mf_tokens");
 

@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — Invoice List
+// MedEase — Invoice List
 // =============================================================
 
 const params = new URLSearchParams(window.location.search);

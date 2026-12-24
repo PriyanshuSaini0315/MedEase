@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — generic list page: add / edit / delete / search / filter
+// MedEase — generic list page: add / edit / delete / search / filter
 // Needs store.js + common.js loaded first.
 // =============================================================
 function initCrud(cfg) {

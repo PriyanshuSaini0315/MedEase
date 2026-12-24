@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — Dashboard
+// MedEase — Dashboard
 // =============================================================
 
 const params = new URLSearchParams(window.location.search);

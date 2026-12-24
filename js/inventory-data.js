@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — Inventory shared: user info, sidebar, sample stock
+// MedEase — Inventory shared: user info, sidebar, sample stock
 // (load this BEFORE stock.js / expiry.js)
 // =============================================================
 

@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — create account page
+// MedEase — create account page
 // =============================================================
 
 // Carry a plan choice over from the pricing tickets (?plan=basic etc.)

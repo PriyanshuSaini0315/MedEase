@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease welcome / setup-complete page
+// MedEase welcome / setup-complete page
 // =============================================================
 
 const yearEl = document.getElementById("year");

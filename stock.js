@@ -1,5 +1,5 @@
 // =============================================================
-// Med Ease — Stock List
+// MedEase — Stock List
 // =============================================================
 
 // Reuse the status-pill colours from the invoice list:
