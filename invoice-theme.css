@@ -1,0 +1,16 @@
+.workarea {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+}
+.workarea__head {
+  display: none;
+}
+.billpro-frame {
+  width: 100%;
+  flex: 1;
+  border: none;
+  display: block;
+  background: #f4f7f6;
+}

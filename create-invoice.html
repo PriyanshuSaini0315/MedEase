@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediFlow - Create Invoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="create-invoice.css">
+</head>
+<body>
+
+  <div class="main">
+    <div class="content">
+      <div class="page-header">
+        <h1>Create Invoice</h1>
+        <button class="btn-dark" onclick="window.print()"><i class="fa-solid fa-print"></i> Confirm &amp; Print</button>
+      </div>
+
+      <div class="invoice-card" id="invoiceCard">
+        <!-- Settings Bar -->
+        <div class="settings-bar">
+          <div class="settings-title">Settings</div>
+          <div class="settings-row">
+            <div class="setting-group">
+              <label>Invoice Type</label>
+              <div class="toggle-wrap">
+                <span id="typeLabel">PRODUCT</span>
+                <label class="switch">
+                  <input type="checkbox" id="typeToggle" onchange="toggleType()">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label>Logo Position</label>
+              <div class="toggle-wrap">
+                <span id="logoPosLabel">LEFT</span>
+                <label class="switch">
+                  <input type="checkbox" id="logoPosToggle" onchange="toggleLogoPos()">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label>Color Picker</label>
+              <input type="color" id="colorPicker" class="color-input" value="#047857" onchange="applyTheme(this.value)">
+            </div>
+            <div class="setting-group">
+              <label>Choose Template</label>
+              <div class="template-trigger" onclick="openTemplateModal()">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span id="activeTemplateName">Classic Green</span>
+                <span class="new-badge">+ NEW!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="setting-group">
+              <label>Currency</label>
+              <select id="currencySelect" onchange="recalculate()">
+                <option value="₹">INR (₹)</option>
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label>Font</label>
+              <select id="fontSelect" onchange="changeFont(this.value)">
+                <option value="'Inter', sans-serif">Inter (Clean)</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia (Classic)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label>Date Format</label>
+              <select id="dateFormat">
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label>Amount Format</label>
+              <select id="amountFormat" onchange="recalculate()">
+                <option value="en-IN">Indian (1,00,000.00)</option>
+                <option value="en-US">International (100,000.00)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Header (MediFlow 3-Column) -->
+        <div class="inv-top-grid">
+          <div class="inv-box">
+            <div class="store-brand" id="storeBrand">
+              <div class="store-logo-box">+</div>
+              <span>MEDIFLOW</span>
+            </div>
+            <div style="font-weight:700;font-size:13.5px;">RETAILER MEDICAL STORE</div>
+            <div style="color:#475569;">Sanoli Road, Near Ahuja Hospital, Panipat, Haryana (132103)</div>
+            <div><strong>GSTIN:</strong> 06AFTPM4854Q1ZF</div>
+            <div><strong>Website:</strong> https://mediflow.app</div>
+          </div>
+          <div class="inv-box">
+            <div class="inv-meta-title">TAX INVOICE - CREDIT</div>
+            <div class="meta-line"><span>Invoice No</span>: <em style="color:#64748b;">auto-generated</em></div>
+            <div class="meta-line"><span>Invoice Date</span>: 23/12/2026</div>
+            <div class="meta-line"><span>DUE DATE</span>: <strong>22/01/2027</strong></div>
+            <div class="meta-line"><span>P.O. Number</span>: <input type="text" class="inline-meta-input"></div>
+            <div class="meta-line"><span>Transport</span>: <input type="text" class="inline-meta-input"></div>
+          </div>
+          <div class="inv-box">
+            <label class="party-label">Party Name</label>
+            <input type="text" class="party-input" placeholder="Search party...">
+            <label class="party-label">E-Way Bill No :</label>
+            <input type="text" class="party-input" placeholder="Enter E-Way Bill No">
+          </div>
+        </div>
+
+        <!-- Medical Store Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;">S.R</th>
+                <th style="width:170px;" id="itemColHeader">PRODUCT NAME</th>
+                <th style="width:75px;">HSN CODE</th>
+                <th style="width:60px;">PACK</th>
+                <th style="width:55px;">QTY</th>
+                <th style="width:50px;">FREE</th>
+                <th style="width:85px;">BATCH NO</th>
+                <th style="width:78px;">EXPIRY</th>
+                <th style="width:70px;">MRP</th>
+                <th style="width:65px;">PRICE</th>
+                <th style="width:55px;">DISC %</th>
+                <th style="width:75px;">DISC AMT</th>
+                <th style="width:55px;">GST %</th>
+                <th style="width:75px;">GST AMT</th>
+                <th style="width:85px;">TOTAL</th>
+                <th style="width:36px;">×</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceBody"></tbody>
+          </table>
+        </div>
+        <button class="add-row-btn" onclick="addRow()">+ Add Row</button>
+
+        <!-- Action Pills -->
+        <div class="action-pills">
+          <button class="pill-btn" onclick="toggleExtra('extraCharges')"><i class="fa-solid fa-plus"></i> Additional Charges</button>
+          <button class="pill-btn" onclick="toggleExtra('extraDiscount')"><i class="fa-solid fa-percent"></i> Add Discount</button>
+          <button class="pill-btn" onclick="toggleExtra('extraShipping')"><i class="fa-solid fa-truck"></i> Add Shipping</button>
+          <button class="pill-btn" onclick="window.print()"><i class="fa-solid fa-eye"></i> Preview / Print</button>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-grid">
+          <div>
+            <div class="sum-line"><span>QTY BILLED :</span><strong id="sumQty">0 Pcs.</strong></div>
+            <div class="sum-line"><span>QTY FREE :</span><strong id="sumFree">0 Pcs.</strong></div>
+            <div id="extraInputs" class="extra-inputs">
+              <input id="extraCharges" type="number" placeholder="Extra Charge" class="extra-box" oninput="recalculate()">
+              <input id="extraDiscount" type="number" placeholder="Extra Disc" class="extra-box" oninput="recalculate()">
+              <input id="extraShipping" type="number" placeholder="Shipping" class="extra-box" oninput="recalculate()">
+            </div>
+          </div>
+          <div>
+            <div class="sum-line"><span>SUBTOTAL :</span><span id="sumSub">₹ 0.00</span></div>
+            <div class="sum-line"><span>TOTAL DISCOUNT :</span><span id="sumDisc">₹ 0.00</span></div>
+            <div class="sum-line"><span>TOTAL GST :</span><span id="sumGst">₹ 0.00</span></div>
+          </div>
+          <div>
+            <div class="sum-line sum-total"><span>GRAND TOTAL :</span><span id="grandTotal">₹ 0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Bottom 6 Feature Cards -->
+        <!-- Watermark overlay (shows diagonally behind the invoice) -->
+        <div class="watermark-layer" id="watermarkLayer"></div>
+
+        <!-- Live Preview Footer (visible on invoice & when printed) -->
+        <div class="extras-preview" id="extrasPreview">
+          <div class="extra-out" id="outTerms" hidden>
+            <h5>Terms &amp; Conditions</h5>
+            <p id="outTermsText"></p>
+          </div>
+          <div class="extra-out" id="outNotes" hidden>
+            <h5>Notes</h5>
+            <p id="outNotesText"></p>
+          </div>
+          <div class="extra-out" id="outBank" hidden>
+            <h5>Bank Details</h5>
+            <p id="outBankText"></p>
+          </div>
+          <div class="extra-out extra-out--qr" id="outQR" hidden>
+            <h5>Scan to Pay</h5>
+            <img id="outQRImg" alt="UPI QR Code" />
+            <small id="outQRCaption"></small>
+          </div>
+          <div class="extra-out extra-out--sign" id="outSign" hidden>
+            <img id="outSignImg" alt="Signature" hidden />
+            <div class="sign-line" id="outSignName">Authorised Signatory</div>
+          </div>
+        </div>
+
+        <!-- Bottom 6 Feature Cards -->
+        <div class="feature-cards">
+          <div class="f-card fc-green">
+            <div><h4>Terms &amp; Conditions</h4><p>Add terms related to invoice.</p></div>
+            <button type="button" onclick="openFeatureEditor('edTerms')">+ Terms &amp; Conditions</button>
+          </div>
+          <div class="f-card fc-blue">
+            <div><h4>Notes</h4><p>Add additional notes.</p></div>
+            <button type="button" onclick="openFeatureEditor('edNotes')">+ Notes</button>
+          </div>
+          <div class="f-card fc-red">
+            <div><h4>QR Code</h4><p>UPI QR for fast payment.</p></div>
+            <button type="button" onclick="openFeatureEditor('edQR')">+ QR Code</button>
+          </div>
+          <div class="f-card fc-purple">
+            <div><h4>Watermark</h4><p>Protect with watermark.</p></div>
+            <button type="button" onclick="openFeatureEditor('edWatermark')">+ Watermark</button>
+          </div>
+          <div class="f-card fc-amber">
+            <div><h4>Bank Details</h4><p>Add bank account details.</p></div>
+            <button type="button" onclick="openFeatureEditor('edBank')">+ Bank Details</button>
+          </div>
+          <div class="f-card fc-pink">
+            <div><h4>Add Signature</h4><p>Add digital signature.</p></div>
+            <button type="button" onclick="openFeatureEditor('edSign')">+ Signature</button>
+          </div>
+        </div>
+
+        <!-- Expandable Editor Panels -->
+        <div class="editor-panel" id="edTerms" hidden>
+          <div class="editor-head">
+            <strong>Terms &amp; Conditions</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <textarea id="inTerms" rows="3" placeholder="e.g. Goods once sold will not be taken back. Payment due within 30 days." oninput="updateExtras()"></textarea>
+          <button type="button" class="editor-clear" onclick="clearTerms()">Clear</button>
+        </div>
+
+        <div class="editor-panel" id="edNotes" hidden>
+          <div class="editor-head">
+            <strong>Notes</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <textarea id="inNotes" rows="3" placeholder="e.g. Thank you for your business!" oninput="updateExtras()"></textarea>
+          <button type="button" class="editor-clear" onclick="clearNotes()">Clear</button>
+        </div>
+
+        <div class="editor-panel" id="edQR" hidden>
+          <div class="editor-head">
+            <strong>UPI QR Code</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <div class="editor-grid">
+            <input type="file" id="inQRFile" accept="image/*" onchange="handleQRUpload(event)" />
+            <input type="text" id="inQRCaption" placeholder="UPI ID (e.g. mediflow@okbank)" oninput="updateExtras()" />
+          </div>
+          <button type="button" class="editor-clear" onclick="clearQR()">Remove QR</button>
+        </div>
+
+        <div class="editor-panel" id="edWatermark" hidden>
+          <div class="editor-head">
+            <strong>Watermark</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <div class="editor-grid">
+            <input type="text" id="inWatermark" placeholder="e.g. PAID, DRAFT, MEDIFLOW" oninput="updateExtras()" />
+            <label class="wm-opacity">
+              Opacity:
+              <input type="range" id="inWmOpacity" min="0.04" max="0.25" step="0.01" value="0.09" oninput="updateExtras()" />
+            </label>
+          </div>
+          <button type="button" class="editor-clear" onclick="clearWatermark()">Remove Watermark</button>
+        </div>
+
+        <div class="editor-panel" id="edBank" hidden>
+          <div class="editor-head">
+            <strong>Bank Details</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <div class="editor-grid">
+            <input type="text" id="inBankName" placeholder="Bank Name" value="STATE BANK OF INDIA" oninput="updateExtras()" />
+            <input type="text" id="inBankBranch" placeholder="Branch Name" value="Sector 12 Panipat" oninput="updateExtras()" />
+            <input type="text" id="inBankAcc" placeholder="Account Number" value="0000004211593xxxx" oninput="updateExtras()" />
+            <input type="text" id="inBankIfsc" placeholder="IFSC Code" value="SBIN00169xx" oninput="updateExtras()" />
+            <input type="text" id="inBankUpi" placeholder="UPI ID" value="mediflow@okbank" oninput="updateExtras()" />
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="pill-btn" onclick="applyBankDetails()">Show on Invoice</button>
+            <button type="button" class="editor-clear" onclick="clearBank()">Hide</button>
+          </div>
+        </div>
+
+        <div class="editor-panel" id="edSign" hidden>
+          <div class="editor-head">
+            <strong>Add Signature</strong>
+            <button type="button" onclick="closeFeatureEditors()">×</button>
+          </div>
+          <div class="editor-grid">
+            <input type="file" id="inSignFile" accept="image/*" onchange="handleSignUpload(event)" />
+            <input type="text" id="inSignName" placeholder="Signatory Name (e.g. For Retailer Medical Store)" oninput="updateExtras()" />
+          </div>
+          <button type="button" class="editor-clear" onclick="clearSign()">Remove Signature</button>
+        </div>
+        
+        
+    </div>
+  </div>
+
+  <!-- Template Modal -->
+  <div class="modal-overlay" id="templateModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Choose a Template</span>
+        <button class="modal-close" onclick="closeTemplateModal()">&times;</button>
+      </div>
+      <div class="tpl-grid" id="templateGrid"></div>
+    </div>
+  </div>
+
+  <script src="create-invoice.js"></script>
+</body>
+</html>
