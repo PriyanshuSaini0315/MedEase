@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — sign in page
+// Med Ease — sign in page
 // =============================================================
 
 function setFieldError(id, message) {

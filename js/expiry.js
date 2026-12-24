@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — Near Expiry
+// Med Ease — Near Expiry
 // =============================================================
 
 const listBody = document.getElementById("listBody");

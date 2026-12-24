@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — Inventory shared: user info, sidebar, sample stock
+// Med Ease — Inventory shared: user info, sidebar, sample stock
 // (load this BEFORE stock.js / expiry.js)
 // =============================================================
 

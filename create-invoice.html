@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediFlow - Create Invoice</title>
+  <title>Med Ease - Create Invoice</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="create-invoice.css">
@@ -90,17 +90,17 @@
           </div>
         </div>
 
-        <!-- Invoice Header (MediFlow 3-Column) -->
+        <!-- Invoice Header (Med Ease 3-Column) -->
         <div class="inv-top-grid">
           <div class="inv-box">
             <div class="store-brand" id="storeBrand">
               <div class="store-logo-box">+</div>
-              <span>MEDIFLOW</span>
+              <span>MED EASE</span>
             </div>
             <div style="font-weight:700;font-size:13.5px;">RETAILER MEDICAL STORE</div>
             <div style="color:#475569;">Sanoli Road, Near Ahuja Hospital, Panipat, Haryana (132103)</div>
             <div><strong>GSTIN:</strong> 06AFTPM4854Q1ZF</div>
-            <div><strong>Website:</strong> https://mediflow.app</div>
+            <div><strong>Website:</strong> https://medease.app</div>
           </div>
           <div class="inv-box">
             <div class="inv-meta-title">TAX INVOICE - CREDIT</div>
@@ -258,7 +258,7 @@
           </div>
           <div class="editor-grid">
             <input type="file" id="inQRFile" accept="image/*" onchange="handleQRUpload(event)" />
-            <input type="text" id="inQRCaption" placeholder="UPI ID (e.g. mediflow@okbank)" oninput="updateExtras()" />
+            <input type="text" id="inQRCaption" placeholder="UPI ID (e.g. medease@okbank)" oninput="updateExtras()" />
           </div>
           <button type="button" class="editor-clear" onclick="clearQR()">Remove QR</button>
         </div>
@@ -269,7 +269,7 @@
             <button type="button" onclick="closeFeatureEditors()">×</button>
           </div>
           <div class="editor-grid">
-            <input type="text" id="inWatermark" placeholder="e.g. PAID, DRAFT, MEDIFLOW" oninput="updateExtras()" />
+            <input type="text" id="inWatermark" placeholder="e.g. PAID, DRAFT, MED EASE" oninput="updateExtras()" />
             <label class="wm-opacity">
               Opacity:
               <input type="range" id="inWmOpacity" min="0.04" max="0.25" step="0.01" value="0.09" oninput="updateExtras()" />
@@ -288,7 +288,7 @@
             <input type="text" id="inBankBranch" placeholder="Branch Name" value="Sector 12 Panipat" oninput="updateExtras()" />
             <input type="text" id="inBankAcc" placeholder="Account Number" value="0000004211593xxxx" oninput="updateExtras()" />
             <input type="text" id="inBankIfsc" placeholder="IFSC Code" value="SBIN00169xx" oninput="updateExtras()" />
-            <input type="text" id="inBankUpi" placeholder="UPI ID" value="mediflow@okbank" oninput="updateExtras()" />
+            <input type="text" id="inBankUpi" placeholder="UPI ID" value="medease@okbank" oninput="updateExtras()" />
           </div>
           <div class="editor-actions">
             <button type="button" class="pill-btn" onclick="applyBankDetails()">Show on Invoice</button>

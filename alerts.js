@@ -1,6 +1,6 @@
 // =============================================================
 const pill = (cls, label) => `<span class="status-pill status-pill--${cls}">${label}</span>`;
-// MediFlow — Alerts (needs inventory-data.js: STOCK, rupee helpers)
+// Med Ease — Alerts (needs inventory-data.js: STOCK, rupee helpers)
 // =============================================================
 const LEVEL = { high: "overdue", mid: "due" };
 const alertsAll = [];

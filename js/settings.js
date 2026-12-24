@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — Settings (shop profile + sample-data reset)
+// Med Ease — Settings (shop profile + sample-data reset)
 // =============================================================
 const saved = MF.load("mf_settings");
 const FIELDS = ["shopName", "gstin", "phone", "address", "prefix", "defaultGst"];

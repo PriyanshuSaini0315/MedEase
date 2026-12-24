@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow landing page — interactions
+// Med Ease landing page — interactions
 // =============================================================
 
 // Footer year

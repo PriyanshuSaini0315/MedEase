@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — tiny browser "database" (localStorage) + sample seeds
+// Med Ease — tiny browser "database" (localStorage) + sample seeds
 // =============================================================
 const MF = {
   get(key, seed) {

@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — shared workspace wiring: signed-in user, sidebar, helpers
+// Med Ease — shared workspace wiring: signed-in user, sidebar, helpers
 // =============================================================
 const params = new URLSearchParams(window.location.search);
 const email = params.get("email") || "retailer@gmail.com";

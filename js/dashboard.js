@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — Dashboard
+// Med Ease — Dashboard
 // =============================================================
 
 const params = new URLSearchParams(window.location.search);

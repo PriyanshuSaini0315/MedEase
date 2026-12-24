@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow — Reports (Employee Sales, Product Sales, P&L, Forecast)
+// Med Ease — Reports (Employee Sales, Product Sales, P&L, Forecast)
 // =============================================================
 
 const params = new URLSearchParams(window.location.search);

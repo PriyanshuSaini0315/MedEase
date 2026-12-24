@@ -1,5 +1,5 @@
 // =============================================================
-// MediFlow welcome / setup-complete page
+// Med Ease welcome / setup-complete page
 // =============================================================
 
 const yearEl = document.getElementById("year");
